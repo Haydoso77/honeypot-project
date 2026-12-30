@@ -37,7 +37,7 @@ Deliberately inviting attackers onto a machine only makes sense if that machine 
 
 The analyser is a Python script that turns the raw Cowrie logs into the five findings below. It takes a directory, reads every log file in it, groups the events into sessions, and prints a report to the terminal.
 
-Full source in `analyser.py`; complete output in `analyser_output.txt`. A sanitised extract of the raw logs is in `logs/sample.json`.
+Full source in `analyser.py`; complete output in `analyser-output.txt`. A sanitised extract of the raw logs is in `sample.json`.
 
 Cowrie writes its logs in JSON Lines format, where each line is a separate JSON object representing one event such as a connection, a login attempt or a command. Because Cowrie rotates its logs daily, the data was spread across multiple files. Any line that could not be parsed, such as one cut off during rotation, is skipped rather than stopping the run. In practice all 419,564 non-empty lines across the 18 log files parsed cleanly, so no events were dropped from this dataset.
 
